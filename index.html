@@ -147,6 +147,27 @@
     .position-card h3 { margin: 36px 0 12px; font: 700 1.35rem/1.45 var(--serif); }
     .position-card p { margin: 0; color: var(--muted); font-size: .94rem; }
     .primary p { color: rgba(255,255,255,.68); }
+    .about { background: #e7e2d7; }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+      gap: 70px;
+      align-items: start;
+    }
+    .about-name { margin: 0 0 12px; font: 700 2rem/1.35 var(--serif); }
+    .about-role { margin: 0; color: var(--accent); font-size: .84rem; letter-spacing: .1em; }
+    .about-copy { margin: 0; color: var(--muted); font-size: 1rem; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 34px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .about-stat { padding: 22px; background: rgba(255,255,255,.72); }
+    .about-stat strong { display: block; font: 700 1.8rem/1.2 var(--serif); }
+    .about-stat span { color: var(--muted); font-size: .78rem; }
     .capabilities { background: var(--paper); }
     .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .capability {
@@ -193,6 +214,29 @@
     .shared-performance-metric { padding: 12px; }
     .shared-performance-value { font-size: 17px; }
     .shared-performance-images { gap: 10px; margin-top: 14px; }
+    .knowledge-results { background: var(--paper); }
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .result-card {
+      min-width: 0;
+      padding: 34px;
+      background: #fff;
+      border-top: 3px solid var(--accent);
+    }
+    .result-tag {
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+    .result-card h3 { margin: 30px 0 12px; font: 700 1.35rem/1.45 var(--serif); }
+    .result-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .result-value {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--accent);
+      font-weight: 700;
+    }
     .process { color: #fff; background: #171716; }
     .process .kicker { color: #d8b7bd; }
     .process .section-intro { color: rgba(255,255,255,.6); }
@@ -202,6 +246,40 @@
     .step-no { color: #c78994; font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
     .step h3 { margin: 70px 0 14px; font: 700 1.3rem/1.4 var(--serif); }
     .step p { margin: 0; color: rgba(255,255,255,.58); font-size: .9rem; }
+    .monetization-method {
+      margin-bottom: 72px;
+      padding: 38px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.035);
+    }
+    .method-head { max-width: 820px; margin-bottom: 30px; }
+    .method-head h3 { margin: 0 0 12px; font: 700 1.65rem/1.45 var(--serif); }
+    .method-head p { margin: 0; color: rgba(255,255,255,.6); font-size: .94rem; }
+    .method-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .method-node {
+      position: relative;
+      min-width: 0;
+      padding: 22px 18px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .method-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      right: -12px;
+      color: #c78994;
+      transform: translateY(-50%);
+    }
+    .method-node span { display: block; margin-bottom: 8px; color: var(--accent); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
+    .method-node h4 { margin: 0 0 8px; font: 700 1rem/1.4 var(--serif); }
+    .method-node p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.65; }
+    .method-conclusion { margin: 24px 0 0; color: #d8b7bd; font-size: .9rem; }
     .principles { background: #e7e2d7; }
     .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .principle { padding: 34px; background: rgba(255,255,255,.56); border: 1px solid rgba(23,23,22,.08); }
@@ -241,7 +319,11 @@
       .position-grid { grid-template-columns: 1fr; }
       .position-card { border-right: 0; border-bottom: 1px solid var(--line); }
       .position-card:last-child { border-bottom: 0; }
+      .about-layout { grid-template-columns: 1fr; gap: 34px; }
       .shared-portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .result-grid { grid-template-columns: 1fr; }
+      .method-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .method-node:not(:last-child)::after { display: none; }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .step:nth-child(2) { border-right: 0; }
       .step:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.16); }
@@ -262,6 +344,7 @@
       .hero-copy { font-size: .98rem; }
       section { padding: 78px 0; }
       .section-head { margin-bottom: 40px; }
+      .about-stats { grid-template-columns: 1fr; }
       .capability-grid { grid-template-columns: 1fr; }
       .shared-portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .shared-performance-card { padding: 16px 14px; }
@@ -270,6 +353,9 @@
       .shared-performance-value { font-size: 15px; }
       .capability { grid-template-columns: 52px 1fr; padding: 26px 22px; }
       .capability-num { font-size: 1.7rem; }
+      .result-card { padding: 28px 24px; }
+      .monetization-method { padding: 26px 20px; }
+      .method-flow { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
       .step, .step:nth-child(2) { min-height: 220px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
       .step:last-child { border-bottom: 0; }
@@ -327,6 +413,27 @@
       </div>
     </section>
 
+    <section class="about">
+      <div class="container">
+        <div class="about-layout">
+          <div>
+            <p class="kicker">About</p>
+            <h2>把內容、產品與商業路徑接起來</h2>
+          </div>
+          <div>
+            <h3 class="about-name">楊引弘</h3>
+            <p class="about-role">引弘企業社｜內容變現與事業建置</p>
+            <p class="about-copy">深耕創業與內容變現主題超過 20 年，近年以顧問與代操角色協助專業人士及品牌經營內容。執行範圍從定位、短影音與社群，到網站、名單、線上課程、銷售頁、金流及自動交付；重點不只在產出內容，而是讓內容能回到可持續累積的事業資產。</p>
+            <div class="about-stats">
+              <div class="about-stat"><strong>2 萬</strong><span>YouTube 頻道「引弘」訂閱</span></div>
+              <div class="about-stat"><strong>3+</strong><span>年社群顧問與代操經驗</span></div>
+              <div class="about-stat"><strong>跨產業</strong><span>餐飲、財務、烘焙與農業案例</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="capabilities">
       <div class="container">
         <div class="section-head">
@@ -361,6 +468,38 @@
       </div>
     </section>
 
+    <section class="knowledge-results">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Knowledge Business Results</p>
+            <h2>知識變現實績</h2>
+          </div>
+          <p class="section-intro">除了替品牌經營內容，也協助專業人士把經驗整理成能被理解、購買與交付的知識產品。以下成果呈現定位、名單、產品化與銷售系統的實際執行能力。</p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card">
+            <span class="result-tag">餐飲專業轉型</span>
+            <h3>餐廳主廚轉型創業顧問</h3>
+            <p>從零經驗、零名單起步，重新整理專業定位、引流內容與顧問式成交架構，將餐飲經驗轉化為可遠距提供的知識服務。</p>
+            <div class="result-value">2 週內引流 400 人，成交 60 萬</div>
+          </article>
+          <article class="result-card">
+            <span class="result-tag">財務知識產品化</span>
+            <h3>個人財務顧問課程</h3>
+            <p>運用市場訪談確認受眾問題，再將財務諮詢服務整理為課程與陪跑方案，建立可重複銷售的知識事業模型。</p>
+            <div class="result-value">變現規模朝七位數邁進</div>
+          </article>
+          <article class="result-card">
+            <span class="result-tag">烘焙教育代操</span>
+            <h3>酸麵包偵探</h3>
+            <p>整合品牌重塑、短影音、社群內容、銷售漏斗與金流串接，完成從內容曝光到線上課程成交的完整路徑。</p>
+            <div class="result-value">行銷代操變現 80 餘萬</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="process">
       <div class="container">
         <div class="section-head">
@@ -369,6 +508,20 @@
             <h2>每一步都有依據，<br>每一階段都能檢查</h2>
           </div>
           <p class="section-intro">合作不是把帳號交出去後等待結果，而是用清楚的訪談、企劃、執行與回顧節奏，讓雙方知道目前正在解決什麼問題。</p>
+        </div>
+        <div class="monetization-method">
+          <div class="method-head">
+            <h3>知識變現方法論：先驗證需求，再完成產品</h3>
+            <p>不先投入大量成本拍完課程再尋找買家，而是從受眾問題出發，以內容建立信任、用名單與訪談驗證需求，再完成課程、銷售與自動交付。</p>
+          </div>
+          <div class="method-flow">
+            <article class="method-node"><span>STEP 01</span><h4>專業與市場定位</h4><p>盤點專長、受眾與最值得解決的問題。</p></article>
+            <article class="method-node"><span>STEP 02</span><h4>內容建立信任</h4><p>用公開內容讓受眾理解專業與價值。</p></article>
+            <article class="method-node"><span>STEP 03</span><h4>名單與需求驗證</h4><p>以名單磁鐵及訪談確認購買動機。</p></article>
+            <article class="method-node"><span>STEP 04</span><h4>知識產品化</h4><p>完成課程、服務、銷售頁與金流路徑。</p></article>
+            <article class="method-node"><span>STEP 05</span><h4>開賣與數據校準</h4><p>依名單、成交與交付數據持續調整。</p></article>
+          </div>
+          <p class="method-conclusion">內容帶來信任，名單保留關係，產品承接需求，數據讓整套事業持續改善。</p>
         </div>
         <div class="steps">
           <article class="step"><span class="step-no">STEP 01</span><h3>理解現況</h3><p>盤點品牌、受眾、產品、現有素材與目前最重要的商業目標。</p></article>
