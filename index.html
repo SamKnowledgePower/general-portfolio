@@ -249,11 +249,16 @@
     }
 
     @media (max-width: 640px) {
-      .container { width: min(100% - 32px, 1180px); }
+      .container { width: min(1180px, calc(100% - 32px)); min-width: 0; }
       .nav { padding: 20px 16px; }
       .nav-link { display: none; }
       .hero { min-height: 680px; padding: 150px 0 60px; }
-      .hero h1 { font-size: clamp(2.55rem, 13vw, 3.65rem); }
+      .hero h1 {
+        font-size: clamp(2.55rem, 13vw, 3.65rem);
+        word-break: normal;
+        text-wrap: pretty;
+      }
+      h2 { word-break: normal; text-wrap: pretty; }
       .hero-copy { font-size: .98rem; }
       section { padding: 78px 0; }
       .section-head { margin-bottom: 40px; }
