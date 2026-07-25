@@ -148,26 +148,43 @@
     .position-card p { margin: 0; color: var(--muted); font-size: .94rem; }
     .primary p { color: rgba(255,255,255,.68); }
     .about { background: #e7e2d7; }
-    .about-layout {
+    .about-profile {
       display: grid;
-      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-      gap: 70px;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 46px;
       align-items: start;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      object-fit: cover;
+      border-radius: 12px;
     }
     .about-name { margin: 0 0 12px; font: 700 2rem/1.35 var(--serif); }
     .about-role { margin: 0; color: var(--accent); font-size: .84rem; letter-spacing: .1em; }
     .about-copy { margin: 0; color: var(--muted); font-size: 1rem; }
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1px;
-      margin-top: 34px;
-      background: var(--line);
-      border: 1px solid var(--line);
+    .about-channel { margin: 18px 0 0; color: var(--muted); font-size: .86rem; }
+    .student-results {
+      margin-top: 72px;
+      padding-top: 64px;
+      border-top: 1px solid var(--line);
     }
-    .about-stat { padding: 22px; background: rgba(255,255,255,.72); }
-    .about-stat strong { display: block; font: 700 1.8rem/1.2 var(--serif); }
-    .about-stat span { color: var(--muted); font-size: .78rem; }
+    .student-head { max-width: 900px; margin-bottom: 30px; }
+    .student-head h3 { margin: 0 0 12px; font: 700 1.9rem/1.4 var(--serif); }
+    .student-head p { margin: 0; color: var(--muted); }
+    .testimony-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .testimony-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .testimony-card img { width: 100%; display: block; }
     .capabilities { background: var(--paper); }
     .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .capability {
@@ -214,29 +231,6 @@
     .shared-performance-metric { padding: 12px; }
     .shared-performance-value { font-size: 17px; }
     .shared-performance-images { gap: 10px; margin-top: 14px; }
-    .knowledge-results { background: var(--paper); }
-    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .result-card {
-      min-width: 0;
-      padding: 34px;
-      background: #fff;
-      border-top: 3px solid var(--accent);
-    }
-    .result-tag {
-      color: var(--accent);
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-    }
-    .result-card h3 { margin: 30px 0 12px; font: 700 1.35rem/1.45 var(--serif); }
-    .result-card p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .result-value {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      color: var(--accent);
-      font-weight: 700;
-    }
     .process { color: #fff; background: #171716; }
     .process .kicker { color: #d8b7bd; }
     .process .section-intro { color: rgba(255,255,255,.6); }
@@ -319,9 +313,8 @@
       .position-grid { grid-template-columns: 1fr; }
       .position-card { border-right: 0; border-bottom: 1px solid var(--line); }
       .position-card:last-child { border-bottom: 0; }
-      .about-layout { grid-template-columns: 1fr; gap: 34px; }
+      .about-profile { grid-template-columns: 180px minmax(0, 1fr); gap: 34px; }
       .shared-portfolio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .result-grid { grid-template-columns: 1fr; }
       .method-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .method-node:not(:last-child)::after { display: none; }
       .steps { grid-template-columns: repeat(2, 1fr); }
@@ -344,7 +337,9 @@
       .hero-copy { font-size: .98rem; }
       section { padding: 78px 0; }
       .section-head { margin-bottom: 40px; }
-      .about-stats { grid-template-columns: 1fr; }
+      .about-profile { grid-template-columns: 1fr; }
+      .about-photo { width: min(72vw, 260px); }
+      .testimony-grid { grid-template-columns: 1fr; }
       .capability-grid { grid-template-columns: 1fr; }
       .shared-portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .shared-performance-card { padding: 16px 14px; }
@@ -353,7 +348,6 @@
       .shared-performance-value { font-size: 15px; }
       .capability { grid-template-columns: 52px 1fr; padding: 26px 22px; }
       .capability-num { font-size: 1.7rem; }
-      .result-card { padding: 28px 24px; }
       .monetization-method { padding: 26px 20px; }
       .method-flow { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; }
@@ -415,20 +409,31 @@
 
     <section class="about">
       <div class="container">
-        <div class="about-layout">
+        <div class="about-profile">
           <div>
-            <p class="kicker">About</p>
-            <h2>把內容、產品與商業路徑接起來</h2>
+            <img class="about-photo" src="assets/yang-yin-hong.jpg" alt="楊引弘">
           </div>
           <div>
+            <p class="kicker">About</p>
             <h3 class="about-name">楊引弘</h3>
-            <p class="about-role">引弘企業社｜內容變現與事業建置</p>
-            <p class="about-copy">深耕創業與內容變現主題超過 20 年，近年以顧問與代操角色協助專業人士及品牌經營內容。執行範圍從定位、短影音與社群，到網站、名單、線上課程、銷售頁、金流及自動交付；重點不只在產出內容，而是讓內容能回到可持續累積的事業資產。</p>
-            <div class="about-stats">
-              <div class="about-stat"><strong>2 萬</strong><span>YouTube 頻道「引弘」訂閱</span></div>
-              <div class="about-stat"><strong>3+</strong><span>年社群顧問與代操經驗</span></div>
-              <div class="about-stat"><strong>跨產業</strong><span>餐飲、財務、烘焙與農業案例</span></div>
-            </div>
+            <p class="about-copy">深耕創業與內容變現主題超過 20 年，3 年前起正式以顧問與代操身分協助客戶經營品牌社群。從線上課程規劃、社群內容代操到品牌重塑，輔導對象涵蓋餐飲、財務諮詢、烘焙教育、農業品牌等多元產業。具備中文、英文、西班牙文、義大利文溝通能力，同時具備短影音拍攝剪輯、銷售漏斗設計、金流串接等完整執行能力，能依不同品牌的專業與目標，建立可持續累積內容、名單與成交機會的經營系統。</p>
+            <p class="about-channel">YouTube 頻道「引弘」— 2 萬訂閱 / 72 部影片</p>
+          </div>
+        </div>
+        <div class="student-results">
+          <div class="student-head">
+            <p class="kicker">Student Results</p>
+            <h3>學員見證 — 知識品牌輔導成果</h3>
+            <p>以下為引弘陪跑輔導學員的真實回饋，涵蓋課程變現、品牌建立與顧問轉型等多種知識事業模型。</p>
+          </div>
+          <div class="testimony-grid">
+            <div class="testimony-card"><img src="assets/student-result-1.jpg" alt="Dr. George 預防醫學諮詢 — 從零到一建立品牌，半年內變現超過6位數" loading="lazy"></div>
+            <div class="testimony-card"><img src="assets/student-result-2.jpg" alt="灰哥 個人財務顧問課 — 變現朝7位數邁進" loading="lazy"></div>
+            <div class="testimony-card"><img src="assets/student-result-3.jpg" alt="李旬玥 衣玥形象美學創辦人 — 四個月變現近50萬" loading="lazy"></div>
+            <div class="testimony-card"><img src="assets/student-result-4.jpg" alt="許雋詳 台灣知名酸種麵包講師 — 透過知識系統變現超過80萬" loading="lazy"></div>
+            <div class="testimony-card"><img src="assets/student-result-5.jpg" alt="姝玄 美業溝通課 — 突破寫作心魔，客戶跨國預約服務" loading="lazy"></div>
+            <div class="testimony-card"><img src="assets/student-result-6.jpg" alt="Cheer 台股投資教學課程 — 連續成交高價課，佛系成交近30萬" loading="lazy"></div>
+            <div class="testimony-card"><img src="assets/student-result-7.jpg" alt="鳳萱 靈魂探路者 — 變現月收入遠超過上班族薪水" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -464,38 +469,6 @@
         <p class="portfolio-note">觀看數會隨平台持續累積；頁面顯示已確認的最近一次紀錄。</p>
         <div class="shared-portfolio-grid" data-shared-portfolio>
           <p>作品資料載入中。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="knowledge-results">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Knowledge Business Results</p>
-            <h2>知識變現實績</h2>
-          </div>
-          <p class="section-intro">除了替品牌經營內容，也協助專業人士把經驗整理成能被理解、購買與交付的知識產品。以下成果呈現定位、名單、產品化與銷售系統的實際執行能力。</p>
-        </div>
-        <div class="result-grid">
-          <article class="result-card">
-            <span class="result-tag">餐飲專業轉型</span>
-            <h3>餐廳主廚轉型創業顧問</h3>
-            <p>從零經驗、零名單起步，重新整理專業定位、引流內容與顧問式成交架構，將餐飲經驗轉化為可遠距提供的知識服務。</p>
-            <div class="result-value">2 週內引流 400 人，成交 60 萬</div>
-          </article>
-          <article class="result-card">
-            <span class="result-tag">財務知識產品化</span>
-            <h3>個人財務顧問課程</h3>
-            <p>運用市場訪談確認受眾問題，再將財務諮詢服務整理為課程與陪跑方案，建立可重複銷售的知識事業模型。</p>
-            <div class="result-value">變現規模朝七位數邁進</div>
-          </article>
-          <article class="result-card">
-            <span class="result-tag">烘焙教育代操</span>
-            <h3>酸麵包偵探</h3>
-            <p>整合品牌重塑、短影音、社群內容、銷售漏斗與金流串接，完成從內容曝光到線上課程成交的完整路徑。</p>
-            <div class="result-value">行銷代操變現 80 餘萬</div>
-          </article>
         </div>
       </div>
     </section>
