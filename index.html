@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="引弘企業社跨產業內容行銷、短影音與知識產品事業作品集。">
+  <title>引弘企業社｜General Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://samknowledgepower.github.io/proposal-system/shared-portfolio.css?v=20260724-1">
+  <style>
+    :root {
+      --ink: #171716;
+      --muted: #69675f;
+      --paper: #f3f1eb;
+      --white: #fff;
+      --line: rgba(23, 23, 22, .16);
+      --accent: #8b2635;
+      --accent-soft: #ead9dc;
+      --forest: #273c35;
+      --serif: "Noto Serif TC", serif;
+      --sans: "Noto Sans TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .nav {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px max(24px, 5vw);
+      color: #fff;
+      letter-spacing: .12em;
+    }
+    .brand { font-size: .8rem; font-weight: 700; text-decoration: none; }
+    .nav-link {
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255,255,255,.65);
+      font-size: .76rem;
+      text-decoration: none;
+    }
+    .hero {
+      min-height: 720px;
+      display: grid;
+      align-items: end;
+      position: relative;
+      padding: 170px 0 84px;
+      color: #fff;
+      background:
+        linear-gradient(110deg, rgba(14,18,16,.96) 0%, rgba(24,37,32,.88) 56%, rgba(78,31,40,.78) 100%),
+        radial-gradient(circle at 80% 20%, #8b2635, transparent 45%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .14;
+      background-image:
+        linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to left, #000, transparent 75%);
+    }
+    .eyebrow {
+      margin: 0 0 22px;
+      color: #d8b7bd;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 980px;
+      margin: 0;
+      font: 700 clamp(3rem, 7.4vw, 6.8rem)/1.1 var(--serif);
+      letter-spacing: -.04em;
+    }
+    .hero-copy {
+      max-width: 800px;
+      margin: 32px 0 0;
+      color: rgba(255,255,255,.76);
+      font-size: clamp(1rem, 1.5vw, 1.22rem);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      margin-top: 42px;
+      color: rgba(255,255,255,.62);
+      font-size: .82rem;
+      letter-spacing: .08em;
+    }
+    section { padding: 110px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 64px;
+      margin-bottom: 60px;
+      align-items: end;
+    }
+    .kicker {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font: 700 clamp(2.1rem, 4.2vw, 4rem)/1.25 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-intro { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .positioning { background: var(--white); }
+    .position-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(2, 1fr);
+      border: 1px solid var(--line);
+    }
+    .position-card { min-height: 250px; padding: 38px; border-right: 1px solid var(--line); }
+    .position-card:last-child { border-right: 0; }
+    .position-card.primary { color: #fff; background: var(--forest); }
+    .card-no { color: var(--accent); font-size: .73rem; font-weight: 700; letter-spacing: .2em; }
+    .primary .card-no { color: #d8b7bd; }
+    .position-card h3 { margin: 36px 0 12px; font: 700 1.35rem/1.45 var(--serif); }
+    .position-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .primary p { color: rgba(255,255,255,.68); }
+    .capabilities { background: var(--paper); }
+    .capability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .capability {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 24px;
+      min-height: 220px;
+      padding: 34px;
+      background: #fff;
+      border-top: 3px solid var(--accent);
+    }
+    .capability-num {
+      color: var(--accent);
+      font: 700 2.3rem/1 var(--serif);
+    }
+    .capability h3 { margin: 0 0 12px; font: 700 1.4rem/1.4 var(--serif); }
+    .capability p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .portfolio-section { background: #fff; }
+    .portfolio-note {
+      margin: -32px 0 42px;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+    .shared-portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .process { color: #fff; background: #171716; }
+    .process .kicker { color: #d8b7bd; }
+    .process .section-intro { color: rgba(255,255,255,.6); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid rgba(255,255,255,.16); }
+    .step { min-height: 280px; padding: 32px; border-right: 1px solid rgba(255,255,255,.16); }
+    .step:last-child { border-right: 0; }
+    .step-no { color: #c78994; font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
+    .step h3 { margin: 70px 0 14px; font: 700 1.3rem/1.4 var(--serif); }
+    .step p { margin: 0; color: rgba(255,255,255,.58); font-size: .9rem; }
+    .principles { background: #e7e2d7; }
+    .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .principle { padding: 34px; background: rgba(255,255,255,.56); border: 1px solid rgba(23,23,22,.08); }
+    .principle h3 { margin: 0 0 12px; font: 700 1.22rem/1.5 var(--serif); }
+    .principle p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .cta {
+      padding: 120px 0;
+      text-align: center;
+      color: #fff;
+      background: var(--accent);
+    }
+    .cta h2 { max-width: 860px; margin: 0 auto 24px; }
+    .cta p { max-width: 680px; margin: 0 auto 38px; color: rgba(255,255,255,.75); }
+    .button {
+      display: inline-block;
+      padding: 14px 26px;
+      color: var(--ink);
+      background: #fff;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px max(24px, 5vw);
+      color: #999;
+      background: #111;
+      font-size: .75rem;
+    }
+
+    @media (max-width: 900px) {
+      .section-head { grid-template-columns: 1fr; gap: 24px; }
+      .position-grid { grid-template-columns: 1fr; }
+      .position-card { border-right: 0; border-bottom: 1px solid var(--line); }
+      .position-card:last-child { border-bottom: 0; }
+      .shared-portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2) { border-right: 0; }
+      .step:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.16); }
+      .principle-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 32px, 1180px); }
+      .nav { padding: 20px 16px; }
+      .nav-link { display: none; }
+      .hero { min-height: 680px; padding: 150px 0 60px; }
+      .hero h1 { font-size: clamp(2.7rem, 15vw, 4.2rem); }
+      .hero-copy { font-size: .98rem; }
+      section { padding: 78px 0; }
+      .section-head { margin-bottom: 40px; }
+      .capability-grid, .shared-portfolio-grid { grid-template-columns: 1fr; }
+      .capability { grid-template-columns: 52px 1fr; padding: 26px 22px; }
+      .capability-num { font-size: 1.7rem; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step:nth-child(2) { min-height: 220px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+      .step:last-child { border-bottom: 0; }
+      .step h3 { margin-top: 38px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="主要導覽">
+    <a class="brand" href="https://samknowledgepower.github.io/">引弘企業社</a>
+    <a class="nav-link" href="#work">VIEW SELECTED WORK</a>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">General Portfolio · Content & Business</p>
+      <h1>把專業，做成<br>能持續累積的內容資產</h1>
+      <p class="hero-copy">從品牌定位、內容企劃與短影音產製，到網站、名單與知識產品建置。我們依照每個品牌真正需要解決的問題，組合合適的內容與數位工具。</p>
+      <div class="hero-meta">
+        <span>跨產業內容策略</span>
+        <span>短影音與社群代操</span>
+        <span>數位資產建置</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="positioning">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">What We Build</p>
+            <h2>不是追一波聲量，<br>而是建立長期資產</h2>
+          </div>
+          <p class="section-intro">產業可以不同，但有效的內容工作都有共同基礎：理解受眾、把專業說清楚、持續產出，並讓每一次發佈都能回到可檢視的商業目標。</p>
+        </div>
+        <div class="position-grid">
+          <article class="position-card primary">
+            <span class="card-no">01 / STRATEGY</span>
+            <h3>先找出值得被看見的核心</h3>
+            <p>透過訪談與資料盤點，把品牌經驗、產品價值與客戶問題整理成可執行的內容方向。</p>
+          </article>
+          <article class="position-card">
+            <span class="card-no">02 / CONTENT</span>
+            <h3>把專業轉成觀眾看得懂的內容</h3>
+            <p>依平台與受眾調整敘事，以短影音、圖文、長影音與網站內容形成穩定接觸點。</p>
+          </article>
+          <article class="position-card">
+            <span class="card-no">03 / ASSET</span>
+            <h3>讓內容回到可累積的品牌資產</h3>
+            <p>將流量導向網站、名單與產品，並透過數據回顧持續修正，減少一次性消耗。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Capabilities</p>
+            <h2>從內容到事業，<br>依需求組合執行</h2>
+          </div>
+          <p class="section-intro">這是一份能力與作品的總覽，不綁定特定產業，也不預設固定方案。正式合作內容會依目標、現況與可用素材另行規劃。</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability"><span class="capability-num">01</span><div><h3>品牌與內容定位</h3><p>訪談、受眾輪廓、核心訊息、內容支柱與教練／創辦人 IP 規劃。</p></div></article>
+          <article class="capability"><span class="capability-num">02</span><div><h3>短影音與社群內容</h3><p>主題企劃、現場拍攝、剪輯、文案、排程發佈與平台日常維護。</p></div></article>
+          <article class="capability"><span class="capability-num">03</span><div><h3>網站與搜尋內容</h3><p>形象網站、作品頁、銷售頁、部落格與能被長期搜尋的內容資產。</p></div></article>
+          <article class="capability"><span class="capability-num">04</span><div><h3>知識產品與自動交付</h3><p>課程架構、影片製作、名單累積、金流串接與購買後自動開通。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Selected Work</p>
+            <h2>代操與內容實績</h2>
+          </div>
+          <p class="section-intro">以下數據取自實際公開成果或平台後台佐證。共用作品資料更新後，本頁會同步呈現最新內容。</p>
+        </div>
+        <p class="portfolio-note">觀看數會隨平台持續累積；頁面顯示已確認的最近一次紀錄。</p>
+        <div class="shared-portfolio-grid" data-shared-portfolio>
+          <p>作品資料載入中。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">How We Work</p>
+            <h2>每一步都有依據，<br>每一階段都能檢查</h2>
+          </div>
+          <p class="section-intro">合作不是把帳號交出去後等待結果，而是用清楚的訪談、企劃、執行與回顧節奏，讓雙方知道目前正在解決什麼問題。</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-no">STEP 01</span><h3>理解現況</h3><p>盤點品牌、受眾、產品、現有素材與目前最重要的商業目標。</p></article>
+          <article class="step"><span class="step-no">STEP 02</span><h3>建立策略</h3><p>確認內容主軸、平台角色、產製節奏與各階段應完成的成果。</p></article>
+          <article class="step"><span class="step-no">STEP 03</span><h3>持續產製</h3><p>依排程完成訪談、拍攝、剪輯、文案、上架與必要的數位建置。</p></article>
+          <article class="step"><span class="step-no">STEP 04</span><h3>數據校準</h3><p>透過後台數據與進度紀錄檢視成果，提出下一階段的修正方向。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Collaboration</p>
+            <h2>讓合作更清楚，<br>讓資產留在品牌手上</h2>
+          </div>
+          <p class="section-intro">執行前確認範圍，過程中保留紀錄，結束時完整交接。清楚的合作方式，能讓創意與效率都更穩定。</p>
+        </div>
+        <div class="principle-grid">
+          <article class="principle"><h3>範圍與時程先確認</h3><p>每一階段的工作、素材需求與確認節點會先對齊，降低溝通落差。</p></article>
+          <article class="principle"><h3>進度與數據可檢視</h3><p>以進度紀錄與平台數據說明執行情況，重要調整會留下共同決策依據。</p></article>
+          <article class="principle"><h3>成果與帳號完整交接</h3><p>合作產出的素材與品牌帳號依約歸屬業主，讓成果可以持續使用與累積。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <p class="eyebrow">Start With The Real Problem</p>
+        <h2>先談目前最需要解決的問題</h2>
+        <p>不同產業不需要套用同一份方案。合作會從現況與目標開始，再確認最合適的內容、工具與執行順序。</p>
+        <a class="button" href="https://samknowledgepower.github.io/#contact">前往聯絡入口</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>引弘企業社 General Portfolio</span>
+    <span>Content · Strategy · Digital Assets</span>
+  </footer>
+
+  <script src="https://samknowledgepower.github.io/proposal-system/shared-portfolio.js?v=20260724-1"></script>
+</body>
+</html>
